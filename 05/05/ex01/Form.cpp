@@ -1,4 +1,5 @@
 #include "Form.hpp"
+#include "Bureaucrat.hpp"
 
 const std::string& Form::getName() const
 {
@@ -20,9 +21,9 @@ bool Form::getIsSigned() const
     return is_signed;
 }
 
-Form::Form(): _name("FORTYTWO_FORM"), s_grade(42), e_grade(21), is_signed(false){}
+Form::Form(): _name("FORTYTWO_FORM"), is_signed(false), s_grade(42), e_grade(21){}
 
-Form::Form(const Form &other) : _name(other._name),s_grade(other.s_grade),e_grade(other.e_grade),is_signed(other.is_signed){}
+Form::Form(const Form &other) : _name(other._name),is_signed(other.is_signed),s_grade(other.s_grade),e_grade(other.e_grade){}
 
 Form& Form::operator=(const Form& other)
 {
@@ -33,12 +34,19 @@ Form& Form::operator=(const Form& other)
 
 Form::~Form(){}
 
-Form::Form(const std::string& name, int s_grade, int e_grade) : _name(name),s_grade(s_grade),e_grade(e_grade),is_signed(false)
+Form::Form(const std::string& name, int s_grade, int e_grade) : _name(name),is_signed(false),s_grade(s_grade),e_grade(e_grade)
 {
     if (s_grade < 1 || e_grade < 1)
         throw GradeTooHighException();
     else if (s_grade > 150 || e_grade > 150)
         throw GradeTooLowException();
+}
+
+void Form::beSigned(const Bureaucrat& bureaucrat)
+{
+    if(bureaucrat.getGrade() > s_grade)
+        throw GradeTooLowException();
+    is_signed = true;
 }
 
 const char *Form::GradeTooHighException::what() const throw()

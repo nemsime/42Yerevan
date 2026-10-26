@@ -5,6 +5,8 @@
 #include <string>
 #include <exception>
 
+class Form;
+
 class Bureaucrat 
 {
     public:
@@ -17,7 +19,7 @@ class Bureaucrat
         
         const std::string &getName() const;
         int getGrade() const;
-        void signForm();
+        void signForm(Form& form) const;
 
         void incrementGrade();
         void decrementGrade();

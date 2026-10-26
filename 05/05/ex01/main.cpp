@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 int main()
 {
@@ -77,6 +78,71 @@ int main()
     {
         std::cout << e.what() << std::endl;
     }
+
+    std::cout << "\n========== DEFAULT FORM ==========\n";
+
+    Form form;
+    std::cout << form << std::endl;
+
+    std::cout << "\n========== GRADE TOO LOW TO SIGN ==========\n";
+
+    Bureaucrat low("PNDUK", 43);
+    low.signForm(form);
+    std::cout << form << std::endl;
+
+    std::cout << "\n========== SIGN AT REQUIRED GRADE ==========\n";
+
+    def.signForm(form);
+    std::cout << form << std::endl;
+    def.signForm(form);
+
+    std::cout << "\n========== FORM COPY CONSTRUCTOR ==========\n";
+
+    Form form_copy(form);
+    std::cout << form_copy << std::endl;
+
+    std::cout << "\n========== FORM COPY ASSIGNMENT OPERATOR ==========\n";
+
+    Form form_ass("OTHER_FORM", 100, 50);
+    form_ass = form;
+    std::cout << form_ass << std::endl;
+
+    std::cout << "\n========== DIRECT SIGN EXCEPTION ==========\n";
+
+    try
+    {
+        Form hard("HARD_FORM", 1, 1);
+        hard.beSigned(low);
+    }
+    catch (const std::exception& e)
+    {
+        std::cout << e.what() << std::endl;
+    }
+
+    std::cout << "\n========== INVALID FORM GRADES ==========\n";
+
+    int sign_grades[4] = {0, 151, 42, 42};
+    int exec_grades[4] = {21, 21, 0, 151};
+    for(int i = 0; i < 4; ++i)
+    {
+        try
+        {
+            Form invalid("INVALID_FORM", sign_grades[i], exec_grades[i]);
+        }
+        catch (const std::exception& e)
+        {
+            std::cout << e.what() << std::endl;
+        }
+    }
+
+    std::cout << "\n========== FORM GRADE LIMITS ==========\n";
+
+    Form highest("HIGHEST_FORM", 1, 1);
+    Form lowest("LOWEST_FORM", 150, 150);
+    a.signForm(highest);
+    b.signForm(lowest);
+    std::cout << highest << std::endl;
+    std::cout << lowest << std::endl;
 
     return 0;
 }
