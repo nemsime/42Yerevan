@@ -1,0 +1,5 @@
+*.o
+/ex00/convert
+/ex01/serialize
+/ex02/identify
+__pycache__/
