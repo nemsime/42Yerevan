@@ -33,7 +33,7 @@ int main()
 
     std::cout << "\n========== RANDOM OBJECTS ==========\n";
 
-    std::srand(std::time(NULL));
+    std::srand(static_cast<unsigned int>(std::time(NULL)));
     for(int i = 0; i < 5; ++i)
     {
         Base* object = generate();

@@ -160,19 +160,33 @@ static void printChar(char value)
         std::cout << "char: Non displayable" << std::endl;
 }
 
-static std::string formatNumber(double value, int precision)
+template <typename T>
+static std::string formatNumber(T value)
 {
     if(value != value)
         return "nan";
-    if(value == std::numeric_limits<double>::infinity())
+    if(value == std::numeric_limits<T>::infinity())
         return "+inf";
-    if(value == -std::numeric_limits<double>::infinity())
+    if(value == -std::numeric_limits<T>::infinity())
         return "-inf";
-    std::ostringstream output;
-    output.imbue(std::locale::classic());
-    output.precision(precision);
-    output << value;
-    std::string result = output.str();
+
+    const int usualPrecision = std::numeric_limits<T>::digits10;
+    // Up to three extra digits suffice for a binary float or double to round-trip.
+    std::string result;
+    for(int precision = usualPrecision; precision <= usualPrecision + 3; ++precision)
+    {
+        std::ostringstream output;
+        output.imbue(std::locale::classic());
+        output.precision(precision);
+        output << value;
+        result = output.str();
+
+        std::istringstream input(result);
+        input.imbue(std::locale::classic());
+        T parsed;
+        if((input >> parsed) && parsed == value)
+            break;
+    }
     std::string::size_type exponent = result.find_first_of("eE");
     if(result.find('.') == std::string::npos)
     {
@@ -186,14 +200,12 @@ static std::string formatNumber(double value, int precision)
 
 static void printFloat(float value)
 {
-    std::cout << "float: " << formatNumber(value,
-        std::numeric_limits<float>::digits10) << "f" << std::endl;
+    std::cout << "float: " << formatNumber(value) << "f" << std::endl;
 }
 
 static void printDouble(double value)
 {
-    std::cout << "double: " << formatNumber(value,
-        std::numeric_limits<double>::digits10) << std::endl;
+    std::cout << "double: " << formatNumber(value) << std::endl;
 }
 
 static void printImpossible()
